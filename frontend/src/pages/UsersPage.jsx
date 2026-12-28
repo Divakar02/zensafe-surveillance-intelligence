@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, Clock3, FileSearch, Search, ShieldAlert, Users } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 const sampleCases=[{id:"ZS-2048",officer:"Duraisingam",area:"Thoothukudi",type:"Theft",status:"Resolved",updated:"Today, 09:24"},{id:"ZS-2047",officer:"Prabakaran",area:"Lawspet",type:"Public disturbance",status:"Investigating",updated:"Today, 08:52"},{id:"ZS-2046",officer:"Rajavelu",area:"Muthialpet",type:"Digital fraud",status:"Pending",updated:"Yesterday, 18:10"},{id:"ZS-2045",officer:"Balaji Venkatesh",area:"Theni",type:"Missing person",status:"Resolved",updated:"Yesterday, 15:42"}];
 export default function UsersPage(){const [query,setQuery]=useState("");const filtered=sampleCases.filter(c=>Object.values(c).join(" ").toLowerCase().includes(query.toLowerCase()));return <PageShell eyebrow="CASE OPERATIONS" title="Case intelligence" description="A consolidated view of response workload and case movement.">
   <div className="notice"><FileSearch size={15}/> Demonstration dataset · connect the case management API before relying on these records.</div>
