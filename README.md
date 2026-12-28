@@ -58,3 +58,16 @@ Never commit real credentials or put database connection strings in frontend cod
 ## Production notes
 
 Some pages still contain prototype/sample analytics and camera-footage references. Those values must not be treated as verified live operational data. Connect a secured, authenticated data source before use in a real public-safety environment. ZenSafe is not an emergency dispatch service.
+
+
+## Deploy to GitHub Pages
+
+The project is configured for a GitHub Pages project site at:
+
+`https://divakar02.github.io/Zensafe_React/`
+
+The `.github/workflows/deploy-pages.yml` workflow builds the `frontend/` directory and publishes `frontend/dist` whenever frontend code is pushed to `main`. App navigation uses hash routes so dashboard pages work on GitHub Pages without custom server rewrites.
+
+In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions** if it is not already selected. The Pages feature must be available for this repository. If GitHub does not permit Pages for this private repository on the current plan, make the repository public or use a supported hosting plan/provider.
+
+GitHub Pages hosts only the frontend. To enable API-backed alerts, contacts, email notifications and the assistant, deploy the `backend/` service separately and set `VITE_API_URL` to its HTTPS URL before the Pages build. The current Pages workflow builds a frontend preview without a configured production API.
