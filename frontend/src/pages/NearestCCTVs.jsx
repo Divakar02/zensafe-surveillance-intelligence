@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Camera, ExternalLink, MapPin, RadioTower, Search } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import localities from "../constants/localities";
 const distanceKm=(a,b)=>{const rad=x=>x*Math.PI/180;const dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]);const v=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(v),Math.sqrt(1-v));};
 export default function NearestCCTVs(){const [query,setQuery]=useState("Anna Salai");const [selected,setSelected]=useState("Anna Salai");const current=localities.find(x=>x.locality===selected);const nearby=useMemo(()=>current?[...localities].map(loc=>({...loc,distance:distanceKm(current.coordinates,loc.coordinates)})).sort((a,b)=>a.distance-b.distance).slice(0,6):[],[current]);
