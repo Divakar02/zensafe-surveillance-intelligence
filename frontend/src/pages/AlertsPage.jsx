@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AlertOctagon, BellRing, Camera, ExternalLink, MapPin, RefreshCw, Trash2 } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import { apiFetch, backendConfigured } from "../lib/api";
 
 export default function AlertsPage() {
