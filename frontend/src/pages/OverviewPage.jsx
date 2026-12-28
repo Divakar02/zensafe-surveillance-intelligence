@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Camera, CheckCircle2, Clock3, RadioTower, RefreshCw, ShieldAlert, Zap } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import { apiFetch, backendConfigured } from "../lib/api";
 import seedStats from "../../../backend/data/dashboardStats.json";
 
