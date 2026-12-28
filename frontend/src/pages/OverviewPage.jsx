@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Camera, CheckCircle2, Clock3, RadioTower, RefreshCw, ShieldAlert, Zap } from "lucide-react";
 import PageShell from "../components/common/PageShell";
 import { apiFetch, backendConfigured } from "../lib/api";
-import seedStats from "../../../backend/data/dashboardStats.json";
+import seedStats from "../data/dashboardStats.json";
 
 const iconMap = { "Total Alerts Today": Zap, "Resolved Alerts": CheckCircle2, "Pending Alerts": Clock3, "Critical Alerts": ShieldAlert, "Total Cameras": Camera, "Active Cameras": RadioTower, "Offline Cameras": AlertTriangle, "Cameras with Active Alerts": Activity };
 const tones = ["green","blue","amber","red"];
