@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bot, MessageCircle, Send, Sparkles, UserRound } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import { apiFetch, backendConfigured } from "../lib/api";
 export default function ChatBotPage(){const [message,setMessage]=useState(""),[busy,setBusy]=useState(false),[items,setItems]=useState([{role:"assistant",text:"Hello. I’m Zen, your safety operations assistant. Ask about incident workflows, alert triage or camera coverage."}]),[error,setError]=useState("");
  const submit=async(e)=>{e.preventDefault();const value=message.trim();if(!value||busy)return;setItems(list=>[...list,{role:"user",text:value}]);setMessage("");if(!backendConfigured){setItems(list=>[...list,{role:"assistant",text:"The AI service is not connected in this preview. Configure the API URL and deploy the assistant endpoint to enable responses."}]);return;}setBusy(true);try{const response=await apiFetch("/chat",{method:"POST",body:JSON.stringify({message:value})});setItems(list=>[...list,{role:"assistant",text:response.response||"The service returned no response."}]);setError("");}catch(err){setError(err.message||"The assistant service is unavailable.");}finally{setBusy(false);}};
