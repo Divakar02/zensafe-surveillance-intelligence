@@ -7,39 +7,26 @@ const authorityRoutes = require("./src/routes/authorityRoutes");
 const mailRoutes = require("./src/routes/mailRoutes");
 const dashboardRoutes = require("./src/routes/dashboardRoutes");
 const alertRoutes = require("./src/routes/alertRoutes.js");
-const http = require("http");
 const path = require("path");
 
 dotenv.config();
-
-// Initialize express app
 const app = express();
+app.use(express.json({ limit: "1mb" }));
 
+const allowedOrigins = (process.env.CORS_ORIGIN || "").split(",").map((origin) => origin.trim()).filter(Boolean);
+app.use(cors({ origin: (origin, callback) => {
+  if (!origin || (process.env.NODE_ENV !== "production" && allowedOrigins.length === 0) || allowedOrigins.includes(origin)) return callback(null, true);
+  return callback(new Error("Origin is not allowed by CORS"));
+} }));
 
-// Database connection
-connectDB();
-
-// Middleware
-app.use(express.json());
-app.use(cors());
-
-
-
-// Serve static files
+app.get("/api/health", (_req, res) => res.json({ status: "ok", service: "zensafe-api" }));
 app.use("/data", express.static(path.join(__dirname, "data")));
-
-// Routes
-
 app.use("/api/alerts", alertRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/residents", residentRoutes);
 app.use("/api/authorities", authorityRoutes);
 app.use("/api/mail", mailRoutes);
 
-
-
-// Start server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+connectDB().catch((error) => console.error("Database initialization error:", error.message));
+app.listen(PORT, () => console.log(`ZenSafe API listening on port ${PORT}`));

@@ -1,22 +1,12 @@
-import Header from "../components/common/Header";
-import ConnectedAccounts from "../components/settings/ConnectedAccounts";
-import DangerZone from "../components/settings/DangerZone";
-import Notifications from "../components/settings/Notifications";
-import Profile from "../components/settings/Profile";
-import Security from "../components/settings/Security";
-
-const SettingsPage = () => {
-	return (
-		<div className='flex-1 overflow-auto relative z-10 bg-gray-900'>
-			<Header title='Settings' />
-			<main className='max-w-4xl mx-auto py-6 px-4 lg:px-8'>
-				<Profile />
-				<Notifications />
-				<Security />
-				<ConnectedAccounts />
-
-			</main>
-		</div>
-	);
-};
-export default SettingsPage;
+import { useState } from "react";
+import { Bell, Database, Globe, LockKeyhole, Mail, MonitorCog, ShieldCheck } from "lucide-react";
+import PageShell from "../components/common/PageShell";
+import { backendConfigured } from "../lib/api";
+function SettingRow({icon:Icon,title,description,children}){return <div className="setting-row"><div className="setting-icon"><Icon size={17}/></div><div className="setting-copy"><strong>{title}</strong><p>{description}</p></div><div className="setting-control">{children}</div></div>}
+export default function SettingsPage(){const [alerts,setAlerts]=useState(true),[digest,setDigest]=useState(false),[compact,setCompact]=useState(false);const Toggle=({value,onChange})=><button className={`toggle ${value?"on":""}`} role="switch" aria-checked={value} onClick={()=>onChange(!value)}><i/></button>;
+ return <PageShell eyebrow="PREFERENCES & INTEGRATIONS" title="Workspace settings" description="Review connection status and configure local interface preferences.">
+  <section className="card settings-card"><div className="settings-section-title"><div><h2>Platform connections</h2><p>Service status shown from this browser configuration.</p></div><span className={`pill ${backendConfigured?"":"warning"}`}>{backendConfigured?"API URL SET":"API NOT CONFIGURED"}</span></div><SettingRow icon={Database} title="Backend API" description={backendConfigured?"A backend base URL is configured for this build.":"Set VITE_API_URL in the frontend deployment environment."}><span className={`connection-state ${backendConfigured?"connected":""}`}>{backendConfigured?"Configured":"Not connected"}</span></SettingRow><SettingRow icon={LockKeyhole} title="Database" description="Database credentials are stored on the backend host, never in the browser."><span className="connection-state">Server-side</span></SettingRow><SettingRow icon={Mail} title="Email delivery" description="SMTP must be configured on the backend before notifications can be sent."><span className="connection-state">Backend managed</span></SettingRow><SettingRow icon={Globe} title="Cross-origin access" description="Restrict CORS_ORIGIN to the trusted frontend domains."><span className="connection-state">Environment based</span></SettingRow></section>
+  <section className="card settings-card"><div className="settings-section-title"><div><h2>Interface preferences</h2><p>These preferences apply to the current browser session only.</p></div><span className="pill">LOCAL</span></div><SettingRow icon={Bell} title="Alert sound cues" description="Enable visual and audio cues when alert integration is added."><Toggle value={alerts} onChange={setAlerts}/></SettingRow><SettingRow icon={MonitorCog} title="Compact layout" description="Prefer tighter spacing across operational panels."><Toggle value={compact} onChange={setCompact}/></SettingRow><SettingRow icon={ShieldCheck} title="Daily notification digest" description="Preference only; delivery requires a configured backend schedule."><Toggle value={digest} onChange={setDigest}/></SettingRow></section>
+  <div className="notice"><LockKeyhole size={15}/>Authentication, role permissions, audit trails and encrypted production data access must be implemented before real operational deployment.</div>
+ </PageShell>;
+}
