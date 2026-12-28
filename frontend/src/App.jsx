@@ -12,12 +12,6 @@ import NotifyPage from "./pages/NotifyPage";
 import ChatBotPage from "./pages/ChatBotPage";
 
 export { NAV_ITEMS };
-export function PageShell({ children, eyebrow, title, description, action }) {
-  return <section className="page-shell">
-    <div className="page-heading"><div><div className="eyebrow">{eyebrow || "ZENSAFE WORKSPACE"}</div><h1>{title}</h1>{description && <p>{description}</p>}</div>{action && <div className="heading-action">{action}</div>}</div>
-    {children}
-  </section>;
-}
 export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   return <div className="app-frame">
