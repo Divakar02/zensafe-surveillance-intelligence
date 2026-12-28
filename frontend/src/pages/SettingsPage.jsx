@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bell, Database, Globe, LockKeyhole, Mail, MonitorCog, ShieldCheck } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import { backendConfigured } from "../lib/api";
 function SettingRow({icon:Icon,title,description,children}){return <div className="setting-row"><div className="setting-icon"><Icon size={17}/></div><div className="setting-copy"><strong>{title}</strong><p>{description}</p></div><div className="setting-control">{children}</div></div>}
 export default function SettingsPage(){const [alerts,setAlerts]=useState(true),[digest,setDigest]=useState(false),[compact,setCompact]=useState(false);const Toggle=({value,onChange})=><button className={`toggle ${value?"on":""}`} role="switch" aria-checked={value} onClick={()=>onChange(!value)}><i/></button>;
