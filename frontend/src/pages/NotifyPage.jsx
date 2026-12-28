@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Bell, Mail, Plus, Send, ShieldCheck, Users } from "lucide-react";
-import { PageShell } from "../App";
+import PageShell from "../components/common/PageShell";
 import { apiFetch, backendConfigured } from "../lib/api";
 function UserGroup({title,icon:Icon,users,onAdd,onSend,empty}){return <section className="card"><div className="card-topline"><div className="group-title"><div className="stat-icon"><Icon size={16}/></div><div><h2 className="card-title">{title}</h2><p className="card-subtitle">{users.length} registered contacts</p></div></div><button className="button" onClick={onAdd}><Plus size={13}/>Add contact</button></div>{users.length===0?<div className="empty-state">{empty}</div>:<div className="contact-list">{users.map(user=><div className="contact-row" key={user.email}><div className="avatar">{(user.name||"U").slice(0,1).toUpperCase()}</div><div><strong>{user.name}</strong><small>{user.email} · {user.locality||"Locality not set"}</small></div></div>)}</div>}<button className="button primary full-button" onClick={onSend} disabled={!users.length}><Send size={13}/>Send notification</button></section>}
 export default function NotifyPage(){const [residents,setResidents]=useState([]),[authorities,setAuthorities]=useState([]),[kind,setKind]=useState("resident"),[form,setForm]=useState({name:"",email:"",locality:""}),[error,setError]=useState(""),[notice,setNotice]=useState("");const [showForm,setShowForm]=useState(false);
