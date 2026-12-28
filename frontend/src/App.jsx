@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
-import { Route, Routes } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { Bell, Camera, Command, LayoutDashboard, MessageSquare, Settings, ShieldCheck, Users } from "lucide-react";
 import Sidebar from "./components/common/Sidebar";
 import OverviewPage from "./pages/OverviewPage";
 import AlertsPage from "./pages/AlertsPage";
@@ -9,56 +10,46 @@ import NearestCCTVs from "./pages/NearestCCTVs";
 import NotifyPage from "./pages/NotifyPage";
 import ChatBotPage from "./pages/ChatBotPage";
 
-function App() {
-  const [showAnimation, setShowAnimation] = useState(true);
+export const NAV_ITEMS = [
+  { label: "Overview", path: "/", icon: LayoutDashboard },
+  { label: "Live alerts", path: "/alerts", icon: Bell },
+  { label: "Case intelligence", path: "/case-statistics", icon: Users },
+  { label: "Notify centre", path: "/notify", icon: MessageSquare },
+  { label: "Camera network", path: "/nearest-cctvs", icon: Camera },
+  { label: "AI assistant", path: "/chatbot", icon: Command },
+  { label: "Settings", path: "/settings", icon: Settings },
+];
 
-  useEffect(() => {
-    // Remove the animation after 3 seconds
-    const timer = setTimeout(() => setShowAnimation(false), 3000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="flex h-screen bg-gray-900 text-gray-100 overflow-hidden">
-      {showAnimation ? (
-        <div className="flex items-center justify-center w-full h-full bg-gray-800 text-gray-200">
-          <div className="text-center animate-fade-in">
-            {/* Logo */}
-            <img
-              src="unisys_u.png" // Replace with your logo path
-              alt="Program Logo"
-              className="w-32 h-32 mx-auto mb-4"
-            />
-            {/* Glowing Text */}
-            <h1 className="text-4xl font-bold mb-2 text-white animate-highlight">
-              UNISYS INNOVATION PROGRAM
-            </h1>
-            <h2 className="text-2xl font-semibold text-green-300 animate-slide-in-delay">
-              ZENSAFE
-            </h2>
-          </div>
-        </div>
-      ) : (
-        <>
-          {/* Sidebar */}
-          <Sidebar />
-
-          {/* Main Content */}
-          <div className="flex-1 p-6 overflow-y-auto">
-            <Routes>
-              <Route path="/" element={<OverviewPage />} />
-              <Route path="/alerts" element={<AlertsPage />} />
-              <Route path="/case-statistics" element={<UsersPage />} />
-              <Route path="/notify" element={<NotifyPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/nearest-cctvs" element={<NearestCCTVs />} />
-              <Route path="/chatbot" element={<ChatBotPage />} />
-            </Routes>
-          </div>
-        </>
-      )}
+export function PageShell({ children, eyebrow, title, description, action }) {
+  return <section className="page-shell">
+    <div className="page-heading">
+      <div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{description && <p>{description}</p>}</div>
+      {action && <div className="heading-action">{action}</div>}
     </div>
-  );
+    {children}
+  </section>;
 }
 
-export default App;
+export default function App() {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  return <div className="app-frame">
+    <Sidebar open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
+    <div className="workspace">
+      <header className="mobile-topbar">
+        <button className="icon-button" onClick={() => setMobileNavOpen(true)} aria-label="Open navigation"><ShieldCheck size={20}/></button>
+        <span>ZEN<span className="brand-accent">SAFE</span></span><span className="status-dot"/>
+      </header>
+      <Routes>
+        <Route path="/" element={<OverviewPage/>}/>
+        <Route path="/alerts" element={<AlertsPage/>}/>
+        <Route path="/case-statistics" element={<UsersPage/>}/>
+        <Route path="/notify" element={<NotifyPage/>}/>
+        <Route path="/settings" element={<SettingsPage/>}/>
+        <Route path="/nearest-cctvs" element={<NearestCCTVs/>}/>
+        <Route path="/chatbot" element={<ChatBotPage/>}/>
+        <Route path="*" element={<Navigate to="/" replace/>}/>
+      </Routes>
+      <footer className="app-footer"><span>ZENSAFE · PUBLIC SAFETY INTELLIGENCE</span><span>Designed for faster, informed response</span></footer>
+    </div>
+  </div>;
+}

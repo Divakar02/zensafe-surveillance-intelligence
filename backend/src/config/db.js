@@ -1,12 +1,18 @@
 const mongoose = require("mongoose");
 
 const connectDB = async () => {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.warn("MONGODB_URI is not configured. Database-backed routes will be unavailable until it is set.");
+    return false;
+  }
   try {
-    await mongoose.connect("mongodb+srv://diva:divakar2004@divacluster.4zroa.mongodb.net/UrbanGuard");
-    console.log("MongoDB connected!");
+    await mongoose.connect(uri);
+    console.log("MongoDB connected.");
+    return true;
   } catch (err) {
-    console.error(err.message);
-    process.exit(1);
+    console.error("MongoDB connection failed:", err.message);
+    throw err;
   }
 };
 
